@@ -55,27 +55,36 @@ MenuManager::MenuManager(sf::RenderWindow* win, AuthManager* auth)
     clickSound = nullptr;
     hoverSound = nullptr;
     
-    if (backgroundMusic->openFromFile("sounds/menu_music.ogg")) {
-        backgroundMusic->setLooping(true);
-        backgroundMusic->setVolume(30);
-        backgroundMusic->play();
-        cout << "Background music loaded!" << endl;
-    } else {
-        cout << "Warning: Could not load background music" << endl;
+    // Try multiple paths for audio files (handles running from build/ directory)
+    string soundDirs[] = {"sounds/", "../sounds/"};
+    bool bgMusicLoaded = false;
+    for (int p = 0; p < 2 && !bgMusicLoaded; p++) {
+        if (backgroundMusic->openFromFile(soundDirs[p] + "menu_music.ogg")) {
+            backgroundMusic->setLooping(true);
+            backgroundMusic->setVolume(30);
+            backgroundMusic->play();
+            cout << "Background music loaded from: " << soundDirs[p] << endl;
+            bgMusicLoaded = true;
+        }
+    }
+    if (!bgMusicLoaded) {
+        cout << "Note: Menu music not found - game will run without background music" << endl;
     }
     
-    if (clickBuffer.loadFromFile("sounds/click.wav")) {
-        clickSound = new sf::Sound(clickBuffer);
-        clickSound->setVolume(50);
-    } else {
-        cout << "Warning: Could not load click sound" << endl;
+    for (int p = 0; p < 2; p++) {
+        if (clickBuffer.loadFromFile(soundDirs[p] + "click.wav")) {
+            clickSound = new sf::Sound(clickBuffer);
+            clickSound->setVolume(50);
+            break;
+        }
     }
     
-    if (hoverBuffer.loadFromFile("sounds/hover.wav")) {
-        hoverSound = new sf::Sound(hoverBuffer);
-        hoverSound->setVolume(30);
-    } else {
-        cout << "Warning: Could not load hover sound" << endl;
+    for (int p = 0; p < 2; p++) {
+        if (hoverBuffer.loadFromFile(soundDirs[p] + "hover.wav")) {
+            hoverSound = new sf::Sound(hoverBuffer);
+            hoverSound->setVolume(30);
+            break;
+        }
     }
     
     for (int i = 0; i < 100; i++) {

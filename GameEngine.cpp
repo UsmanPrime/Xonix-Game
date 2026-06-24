@@ -47,35 +47,64 @@ GameEngine::GameEngine()
     powerupSound = nullptr;
     gameBackgroundSprite = nullptr;
     
-    if (gameMusic->openFromFile("sounds/game_music.ogg")) {
-        gameMusic->setLooping(true);
-        gameMusic->setVolume(40);
-        gameMusic->play();
-        cout << "Game music loaded!" << endl;
-    } else {
-        cout << "Warning: Could not load game music" << endl;
+    // Try multiple paths to find audio files (handles running from build/ directory)
+    string soundPaths[] = {"sounds/", "../sounds/"};
+    bool musicLoaded = false;
+    for (int p = 0; p < 2 && !musicLoaded; p++) {
+        if (gameMusic->openFromFile(soundPaths[p] + "game_music.ogg")) {
+            gameMusic->setLooping(true);
+            gameMusic->setVolume(40);
+            gameMusic->play();
+            cout << "Game music loaded from: " << soundPaths[p] << endl;
+            musicLoaded = true;
+        }
+    }
+    if (!musicLoaded) {
+        cout << "Note: Game music not found - game will run without background music" << endl;
     }
     
-    if (captureBuffer.loadFromFile("sounds/capture.wav")) {
-        captureSound = new sf::Sound(captureBuffer);
-        captureSound->setVolume(60);
+    for (int p = 0; p < 2; p++) {
+        if (captureBuffer.loadFromFile(soundPaths[p] + "capture.wav")) {
+            captureSound = new sf::Sound(captureBuffer);
+            captureSound->setVolume(60);
+            break;
+        }
     }
     
-    if (collisionBuffer.loadFromFile("sounds/collision.wav")) {
-        collisionSound = new sf::Sound(collisionBuffer);
-        collisionSound->setVolume(70);
+    for (int p = 0; p < 2; p++) {
+        if (collisionBuffer.loadFromFile(soundPaths[p] + "collision.wav")) {
+            collisionSound = new sf::Sound(collisionBuffer);
+            collisionSound->setVolume(70);
+            break;
+        }
     }
     
-    if (powerupBuffer.loadFromFile("sounds/powerup.wav")) {
-        powerupSound = new sf::Sound(powerupBuffer);
-        powerupSound->setVolume(50);
+    for (int p = 0; p < 2; p++) {
+        if (powerupBuffer.loadFromFile(soundPaths[p] + "powerup.wav")) {
+            powerupSound = new sf::Sound(powerupBuffer);
+            powerupSound->setVolume(50);
+            break;
+        }
     }
     
-    if (!enemyTexture.loadFromFile("images/enemy.png")) {
-        cout << "Warning: Could not load enemy texture" << endl;
+    // Try multiple paths for image assets
+    string imagePaths[] = {"images/", "../images/"};
+    bool enemyLoaded = false, gameOverLoaded = false;
+    for (int p = 0; p < 2 && !enemyLoaded; p++) {
+        if (enemyTexture.loadFromFile(imagePaths[p] + "enemy.png")) {
+            enemyLoaded = true;
+        }
     }
-    if (!gameOverTexture.loadFromFile("images/gameover.png")) {
-        cout << "Warning: Could not load gameover texture" << endl;
+    if (!enemyLoaded) {
+        cout << "Note: Enemy texture not found - using fallback shape rendering" << endl;
+    }
+    for (int p = 0; p < 2 && !gameOverLoaded; p++) {
+        if (gameOverTexture.loadFromFile(imagePaths[p] + "gameover.png")) {
+            gameOverLoaded = true;
+        }
+    }
+    if (!gameOverLoaded) {
+        cout << "Note: Game over texture not found - using text-based game over screen" << endl;
     }
     
     // Try multiple font paths to ensure cross-platform compatibility

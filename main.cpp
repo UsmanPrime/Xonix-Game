@@ -11,16 +11,41 @@
 #include <SFML/Graphics.hpp>
 #include <ctime>
 
-int main() {
+int main(int argc, char* argv[]) {
     srand(time(0)); // Initialize random seed for enemy movement
     
-    // Create main menu window with professional HD resolution (1920x1080)
-    // For fullscreen mode, comment out this line and uncomment the next two lines
-    sf::RenderWindow window(sf::VideoMode({1920u, 1080u}), "Xonix Game - Professional Edition");
+    // Check if fullscreen mode was requested via command-line argument
+    bool useFullscreen = false;
+    for (int i = 1; i < argc; i++) {
+        std::string arg = argv[i];
+        if (arg == "--fullscreen" || arg == "-f") {
+            useFullscreen = true;
+        }
+    }
     
-    // FULLSCREEN MODE (uncomment to enable):
-    // auto fullscreenModes = sf::VideoMode::getFullscreenModes();
-    // sf::RenderWindow window(fullscreenModes[0], "Xonix Game - Professional Edition", sf::Style::Fullscreen);
+    // Detect desktop resolution and create window accordingly
+    sf::VideoMode desktopMode = sf::VideoMode::getDesktopMode();
+    sf::RenderWindow window(sf::VideoMode({0u, 0u}), "temp"); // placeholder, replaced below
+    window.close();
+    
+    if (useFullscreen) {
+        // Use the best available fullscreen mode
+        auto fullscreenModes = sf::VideoMode::getFullscreenModes();
+        if (!fullscreenModes.empty()) {
+            window.create(fullscreenModes[0], "Xonix Game - Professional Edition", sf::Style::Fullscreen);
+        } else {
+            window.create(desktopMode, "Xonix Game - Professional Edition", sf::Style::Fullscreen);
+        }
+    } else {
+        // Windowed mode: use 1920x1080 if display supports it, otherwise fit to desktop
+        unsigned int winW = 1920u;
+        unsigned int winH = 1080u;
+        if (desktopMode.size.x < 1920 || desktopMode.size.y < 1080) {
+            winW = static_cast<unsigned int>(desktopMode.size.x * 0.9f);
+            winH = static_cast<unsigned int>(desktopMode.size.y * 0.9f);
+        }
+        window.create(sf::VideoMode({winW, winH}), "Xonix Game - Professional Edition");
+    }
     
     window.setFramerateLimit(60);
     window.setVerticalSyncEnabled(true);

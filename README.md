@@ -1,315 +1,139 @@
-# 🎮 Xonix Game - Professional Edition
+# Xonix Game — Professional Edition
 
-A modern C++ implementation of the classic Xonix game with advanced data structures and multiplayer features, built as a Data Structures course project.
+A territory-capturing arcade game built from scratch in C++ using SFML, featuring 10+ custom data structure implementations, multiplayer support, ELO-based matchmaking, tournament brackets, and a full authentication system.
 
-## 👥 Authors
-- **Usman Ibrahim** - Roll No: 24i-2038
-- **Alishba Inam** - Roll No: 24i-2036
+> Built as part of the Data Structures course at FAST National University (3rd Semester).
 
-## 📋 Table of Contents
-- [About](#about)
+![Main Menu](screenshots/image.png)
+
+---
+
+## Table of Contents
+
+- [What is Xonix?](#what-is-xonix)
 - [Features](#features)
-- [Data Structures Implementation](#data-structures-implementation)
-- [Technologies Used](#technologies-used)
-- [Installation](#installation)
-- [How to Play](#how-to-play)
+- [Data Structures Used](#data-structures-used)
+- [Screenshots](#screenshots)
+- [Getting Started](#getting-started)
+- [Controls](#controls)
 - [Game Modes](#game-modes)
 - [Project Structure](#project-structure)
-- [Screenshots](#screenshots)
-- [Build Instructions](#build-instructions)
+- [Build Options](#build-options)
+- [Authors](#authors)
 - [License](#license)
 
-## 🎯 About
+---
 
-Xonix is a territory-capturing arcade game where players control a marker that draws trails on the game board. The objective is to capture territory while avoiding enemies. This implementation features a comprehensive authentication system, multiplayer support, matchmaking, tournaments, and extensive use of custom data structures.
+## What is Xonix?
 
-**Game Objective:** Capture 80% or more of the board while avoiding enemies to win!
+Xonix is a classic arcade game where you control a marker on a grid. Move into unclaimed territory to draw a trail, then return to captured land to claim everything you enclosed. Enemies roam the empty space — if they touch your trail before you close it off, you lose a life.
 
-## ✨ Features
+**Goal:** Capture 80% or more of the board to win. Trap enemies inside your captured area to eliminate them.
 
-### 🎮 Game Features
-- **Single Player Mode**: Play against AI-controlled enemies with 5 difficulty levels (Easy to Extreme)
-- **Multiplayer Mode**: Local 2-player competitive gameplay
-- **Dynamic Enemy AI**: Intelligent enemy movement with collision detection
-- **Power-ups**: Freeze enemies temporarily to gain advantage
-- **Progressive Difficulty**: Increasing challenge with bonus multipliers
-- **Save/Load System**: Save game progress and resume later
-- **HD Graphics**: 1920x1080 resolution with fullscreen support
-- **Audio System**: Background music and sound effects (SFML Audio)
-- **Theme Customization**: Multiple color themes for personalization
+The twist in this version: there's a full player ecosystem around the core gameplay. You can register an account, track stats, add friends, climb the leaderboard, join ranked matchmaking, and compete in tournament brackets — all powered by hand-written data structures (no STL containers for the core systems).
 
-### 👤 User Management
-- **Authentication System**: Secure login and registration
-- **Player Profiles**: Track statistics, wins, losses, and high scores
-- **Friend System**: Add friends and send friend requests
-- **ELO Rating System**: Skill-based player ranking (starting at 1000)
-- **Win Streak Tracking**: Monitor consecutive victories
+---
 
-### 🏆 Competitive Features
-- **Matchmaking System**: Skill-based player matching using priority queues
-- **Leaderboard**: Real-time global rankings with AVL tree
-- **Tournament Mode**: Single-elimination bracket system (2-64 players)
-- **Game Statistics**: Comprehensive tracking of player performance
+## Features
 
-### 💾 Advanced Features
-- **Undo/Redo System**: Stack-based move history (up to 50 moves)
-- **State Timeline**: Branching game state with deque implementation
-- **Persistent Storage**: User data and game saves stored in files
+**Core Gameplay**
+- Single player with 5 difficulty levels (Easy → Extreme)
+- Local 2-player competitive mode on the same keyboard
+- Flood-fill territory capture algorithm
+- Freeze power-ups that temporarily stop all enemies
+- Save/load system for resuming games later
 
-## 🔧 Data Structures Implementation
+**Player System**
+- Registration and login with persistent user profiles
+- Player stats tracking (wins, losses, total points, win streaks)
+- Friend list with send/accept/reject request flow
+- ELO-based skill rating starting at 1000
+- 10+ customizable color themes stored in an AVL tree
 
-This project demonstrates practical implementation of various data structures:
+**Competitive**
+- Priority-queue matchmaking that pairs players by ELO and wait time
+- If no opponent is found within 45 seconds, a bot match starts automatically
+- Single-elimination tournament brackets supporting 2–64 players
+- Real-time leaderboard rankings using a self-balancing AVL tree
 
-| Data Structure | Implementation | Use Case | File |
-|---------------|----------------|----------|------|
-| **Hash Table** | Custom hash map with chaining | O(1) user authentication and lookup | `PlayerMap.h` |
-| **Dynamic Array** | Resizable array with auto-expansion | Player list management | `PlayerArray.h` |
-| **Singly Linked List** | Custom node-based list | Friend lists and friend requests | `FriendList.h` |
-| **Doubly Linked List** | Bidirectional linked list | Tile/point tracking for game state | `TileList.h` |
-| **Stack** | LIFO structure | Undo/redo move history (50 moves) | `MoveHistory.h` |
-| **Queue** | FIFO structure | Basic matchmaking queue | `MatchQueue.h` |
-| **Priority Queue (Min-Heap)** | Binary heap | Skill-based matchmaking and top-10 leaderboard | `MatchmakingHeap.h`, `ScoreHeap.h` |
-| **AVL Tree** | Self-balancing BST | Theme inventory and leaderboard rankings | `ThemeTree.h`, `LeaderboardAVL.h` |
-| **Binary Tree** | Tournament bracket tree | Single-elimination tournament system | `TournamentBracket.h` |
-| **Deque** | Double-ended queue with STL | Game state timeline with branching | `GameStateDeque.h` |
+**Technical**
+- 1920×1080 HD resolution with automatic scaling for smaller displays
+- Fullscreen support via `--fullscreen` or `-f` command-line flag
+- Background music and sound effects (SFML Audio)
+- Multi-path asset resolution (works whether you run from root or `build/`)
+- CMake build system with SFML 2.x and 3.x compatibility
 
-### Key Algorithms
-- **AVL Tree Balancing**: Automatic rotations to maintain O(log n) operations
-- **Heap Operations**: Heapify-up and heapify-down for priority management
-- **Flood Fill**: Territory capture algorithm using DFS
-- **Matchmaking Algorithm**: Multi-criteria matching (ELO, wait time, latency)
-- **Hash Function**: ASCII sum modulo for username distribution
+---
 
-## 🛠️ Technologies Used
+## Data Structures Used
 
-- **Language**: C++11
-- **Graphics Library**: SFML 2.x/3.x (Simple and Fast Multimedia Library)
-  - Graphics module for rendering
-  - Window module for display management
-  - System module for system operations
-  - Audio module for music and sound effects
-- **Build System**: CMake 3.10+
-- **Platform**: Cross-platform (Windows, Linux, macOS)
+Every major data structure from the course is implemented from scratch and used in a real context:
 
-## 📥 Installation
+| Data Structure | File | What it does |
+|---|---|---|
+| Hash Table (chaining) | `PlayerMap.h` | O(1) user lookup during login and friend search |
+| Dynamic Array | `PlayerArray.h` | Stores the registered player list, auto-resizes on growth |
+| Singly Linked List | `FriendList.h` | Manages each player's friend list and pending requests |
+| Doubly Linked List | `TileList.h` | Tracks tile coordinates during trail drawing and capture |
+| Stack (LIFO) | `MoveHistory.h` | Undo/redo system storing up to 50 moves |
+| Queue (FIFO) | `MatchQueue.h` | Basic matchmaking queue for player pairing |
+| Min-Heap / Priority Queue | `MatchmakingHeap.h`, `ScoreHeap.h` | Skill-based matchmaking priority + top-10 leaderboard extraction |
+| AVL Tree | `LeaderboardAVL.h`, `ThemeTree.h` | Self-balancing BST for ranked leaderboard and theme inventory |
+| Binary Tree | `TournamentBracket.h` | Single-elimination tournament bracket structure |
+| Deque | `GameStateDeque.h` | Game state timeline with branching (forward/backward navigation) |
 
-### Prerequisites
-- C++ compiler with C++11 support (GCC, Clang, MSVC)
-- CMake 3.10 or higher
-- SFML 2.x or 3.x library
+**Key algorithms:** AVL rotations for O(log n) insert/delete, heap operations (heapify-up/down), DFS-based flood fill for territory capture, multi-criteria matchmaking (ELO + wait time + latency weighting).
 
-### Windows Installation
+---
 
-1. **Install SFML**:
-   - Download SFML from [https://www.sfml-dev.org/download.php](https://www.sfml-dev.org/download.php)
-   - Extract to a directory (e.g., `C:\SFML`)
-   - Add SFML to your PATH or set CMAKE_PREFIX_PATH
+## Screenshots
 
-2. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/yourusername/xonix-game.git
-   cd xonix-game
-   ```
+| Main Menu | Game Dashboard |
+|---|---|
+| ![Main Menu](screenshots/image.png) | ![Dashboard](screenshots/image-2.png) |
 
-3. **Build with CMake**:
-   ```bash
-   mkdir build
-   cd build
-   cmake ..
-   cmake --build .
-   ```
+| Gameplay (Single Player) | Leaderboard |
+|---|---|
+| ![Gameplay](screenshots/image-3.png) | ![Leaderboard](screenshots/image-5.png) |
 
-### Linux Installation
+| Login Screen | Game Over |
+|---|---|
+| ![Login](screenshots/image-1.png) | ![Game Over](screenshots/image-6.png) |
 
-1. **Install Dependencies**:
-   ```bash
-   # Ubuntu/Debian
-   sudo apt-get install libsfml-dev cmake g++
-   
-   # Fedora
-   sudo dnf install SFML-devel cmake gcc-c++
-   
-   # Arch Linux
-   sudo pacman -S sfml cmake gcc
-   ```
+---
 
-2. **Build the Project**:
-   ```bash
-   git clone https://github.com/yourusername/xonix-game.git
-   cd xonix-game
-   mkdir build && cd build
-   cmake ..
-   make
-   ```
+## Getting Started
 
-### macOS Installation
+### Requirements
 
-1. **Install Dependencies** (using Homebrew):
-   ```bash
-   brew install sfml cmake
-   ```
+- A C++ compiler with C++11 support (GCC, Clang, or MSVC)
+- CMake 3.10+
+- SFML 2.x or 3.x installed ([download here](https://www.sfml-dev.org/download.php))
 
-2. **Build the Project**:
-   ```bash
-   git clone https://github.com/yourusername/xonix-game.git
-   cd xonix-game
-   mkdir build && cd build
-   cmake ..
-   make
-   ```
-
-## 🎮 How to Play
-
-### Controls
-
-#### Single Player:
-- **Arrow Keys**: Move the player
-- **Space**: Use freeze power-up (if available)
-- **ESC**: Pause/Menu
-
-#### Multiplayer (2 Players):
-- **Player 1**: Arrow Keys
-- **Player 2**: W, A, S, D keys
-- **Space**: Player 1 power-up
-- **Shift**: Player 2 power-up
-
-### Gameplay Rules
-
-1. **Capturing Territory**:
-   - Move from captured land (colored tiles) onto empty space
-   - Draw a trail back to captured land to claim new territory
-   - Filled area is calculated using flood-fill algorithm
-
-2. **Scoring**:
-   - Points awarded based on % of territory captured
-   - Bonus multipliers for consecutive captures
-   - Extra power-ups earned at score milestones
-
-3. **Enemies**:
-   - 5 enemies move randomly on the board
-   - Avoid enemy collision with your trail
-   - Freeze power-ups temporarily stop all enemies
-
-4. **Lives**:
-   - Start with 3 lives
-   - Lose a life when enemy hits your trail
-   - Game over when all lives are lost
-
-5. **Winning**:
-   - Capture ≥80% of the board to win
-   - Higher difficulty = more points
-   - Beat high scores to climb leaderboard
-
-### Difficulty Levels
-
-| Level | Enemy Speed | Points Multiplier | Description |
-|-------|-------------|-------------------|-------------|
-| 1 - Easy | Slow | 1x | Perfect for beginners |
-| 2 - Normal | Medium | 1.5x | Balanced gameplay |
-| 3 - Hard | Fast | 2x | Challenging experience |
-| 4 - Expert | Very Fast | 2.5x | For skilled players |
-| 5 - Extreme | Maximum | 3x | Ultimate challenge |
-
-## 🎯 Game Modes
-
-### 1. Single Player
-- Choose difficulty level (1-5)
-- Compete against AI enemies
-- Save and load game progress
-- Track personal best scores
-
-### 2. Multiplayer
-- Local 2-player competition
-- Separate control schemes for each player
-- Compete for territory capture
-- Winner determined by score
-
-### 3. Matchmaking
-- Join matchmaking queue
-- Automatic skill-based pairing using ELO rating
-- Priority given to players waiting longer
-- Supports casual and ranked modes
-
-### 4. Tournament
-- Single-elimination bracket (2-64 players)
-- Binary tree structure for bracket management
-- Automatic advancement of winners
-- Champion crowned at the end
-
-## 📁 Project Structure
-
-```
-xonix-game/
-├── main.cpp                    # Entry point and main game loop
-├── CMakeLists.txt             # CMake build configuration
-│
-├── Core Game Engine
-│   ├── GameEngine.h/cpp       # Main game logic and rendering
-│   ├── MenuManager.h/cpp      # Menu system and UI management
-│   ├── Board.h/cpp            # Game board (25x40 grid)
-│   ├── Player.h/cpp           # Player entity and controls
-│   └── Enemy.h/cpp            # Enemy AI and movement
-│
-├── Authentication & Users
-│   ├── Auth.h/cpp             # Login/registration system
-│   ├── PlayerMap.h            # Hash table for O(1) user lookup
-│   └── PlayerArray.h          # Dynamic array for user storage
-│
-├── Data Structures (Custom Implementations)
-│   ├── FriendList.h           # Singly linked list for friends
-│   ├── TileList.h             # Doubly linked list for tiles
-│   ├── ScoreHeap.h            # Min-heap for top-10 leaderboard
-│   ├── LeaderboardAVL.h       # AVL tree for global rankings
-│   ├── ThemeTree.h            # AVL tree for theme storage
-│   ├── MatchmakingHeap.h      # Priority queue for matchmaking
-│   ├── MatchQueue.h/cpp       # Queue for match management
-│   ├── MoveHistory.h          # Stack for undo/redo
-│   ├── GameStateDeque.h       # Deque for state timeline
-│   ├── TournamentBracket.h    # Binary tree for tournaments
-│   └── TournamentManager.h    # Tournament orchestration
-│
-├── Game State & Persistence
-│   ├── GameState.h/cpp        # Game save/load system
-│   └── saves/                 # Saved game files (.sav)
-│
-└── Assets
-    ├── images/                # Textures and sprites
-    ├── sounds/                # Audio files and music
-    └── build/
-        ├── users.txt          # Registered users database
-        └── matchmaking_queue.txt  # Active matchmaking data
-```
-
-## 🖼️ Screenshots
-
-![alt text](screenshots/image.png)
-![alt text](screenshots/image-1.png)
-![alt text](screenshots/image-2.png)
-![alt text](screenshots/image-3.png)
-![alt text](screenshots/image-4.png)
-![alt text](screenshots/image-5.png)
-![alt text](screenshots/image-6.png)
-
-## 🔨 Build Instructions
-
-### Using CMake (Recommended)
+### Build and Run
 
 ```bash
-# Create build directory
+git clone https://github.com/UsmanPrime/Xonix-Game.git
+cd Xonix-Game
 mkdir build && cd build
-
-# Configure project
 cmake ..
-
-# Build executable
 cmake --build .
-
-# Run the game
-./xonix  # Linux/macOS
-xonix.exe  # Windows
 ```
 
-### Manual Compilation (GCC)
+The CMake script automatically copies the `images/` and `sounds/` folders into the build directory, so assets will be found regardless of where you run the executable from.
+
+**Run the game:**
+```bash
+# Windowed mode (default)
+./xonix          # Linux/macOS
+xonix.exe        # Windows
+
+# Fullscreen mode
+./xonix --fullscreen
+xonix.exe -f
+```
+
+### Manual Compilation (without CMake)
 
 ```bash
 g++ -std=c++11 main.cpp Board.cpp Enemy.cpp Player.cpp Auth.cpp \
@@ -317,129 +141,168 @@ g++ -std=c++11 main.cpp Board.cpp Enemy.cpp Player.cpp Auth.cpp \
     -o xonix -lsfml-graphics -lsfml-window -lsfml-system -lsfml-audio
 ```
 
-### CMake Options
+### Platform-Specific SFML Setup
+
+<details>
+<summary>Windows</summary>
+
+Download SFML from the official site, extract it, and either add it to your PATH or pass `-DSFML_DIR=C:/path/to/SFML/lib/cmake/SFML` to cmake.
+
+</details>
+
+<details>
+<summary>Ubuntu / Debian</summary>
 
 ```bash
-# Specify SFML location if not in default path
+sudo apt-get install libsfml-dev cmake g++
+```
+
+</details>
+
+<details>
+<summary>Fedora</summary>
+
+```bash
+sudo dnf install SFML-devel cmake gcc-c++
+```
+
+</details>
+
+<details>
+<summary>Arch Linux</summary>
+
+```bash
+sudo pacman -S sfml cmake gcc
+```
+
+</details>
+
+<details>
+<summary>macOS (Homebrew)</summary>
+
+```bash
+brew install sfml cmake
+```
+
+</details>
+
+---
+
+## Controls
+
+### Single Player
+| Key | Action |
+|---|---|
+| Arrow Keys | Move player |
+| Space | Activate freeze power-up |
+| ESC | Pause / Return to menu |
+
+### Multiplayer (Local 2-Player)
+| Player | Movement | Power-Up |
+|---|---|---|
+| Player 1 | Arrow Keys | Space |
+| Player 2 | W / A / S / D | Shift |
+
+---
+
+## Game Modes
+
+**Single Player** — Pick a difficulty (1–5), capture territory, avoid enemies, beat your high score. Difficulty controls enemy speed and point multipliers:
+
+| Level | Speed | Multiplier |
+|---|---|---|
+| Easy | Slow | 1× |
+| Normal | Medium | 1.5× |
+| Hard | Fast | 2× |
+| Expert | Very Fast | 2.5× |
+| Extreme | Maximum | 3× |
+
+**Local Multiplayer** — Two players on the same keyboard compete for territory. Touching the other player's trail kills you. Game ends when one player runs out of lives.
+
+**Matchmaking** — Join the queue and get paired with another player based on ELO rating. Uses a priority queue that factors in skill difference and wait time. If nobody else is in the queue, a bot match starts after 45 seconds.
+
+**Tournament** — Single-elimination bracket system. Supports 2 to 64 players. Winners automatically advance through the binary tree bracket until a champion is crowned.
+
+---
+
+## Project Structure
+
+```
+Xonix-Game/
+├── main.cpp                  # Entry point, window creation, resolution detection
+├── CMakeLists.txt            # Build config (SFML 2.x/3.x compatible)
+│
+├── GameEngine.h/cpp          # Core game loop, rendering, collision detection
+├── MenuManager.h/cpp         # All menu screens and UI (login, profile, matchmaking, etc.)
+├── Board.h/cpp               # 25×40 tile grid, flood-fill capture logic
+├── Player.h/cpp              # Player entity, controls, stats, ELO
+├── Enemy.h/cpp               # Enemy AI movement and bounce logic
+├── Auth.h/cpp                # Registration, login, password validation
+├── GameState.h/cpp           # Save/load system (binary file format)
+│
+├── PlayerMap.h               # Hash table — O(1) user authentication
+├── PlayerArray.h             # Dynamic array — player list storage
+├── FriendList.h              # Singly linked list — friend management
+├── TileList.h                # Doubly linked list — tile tracking
+├── MoveHistory.h             # Stack — undo/redo (50 moves)
+├── MatchQueue.h/cpp          # Queue — matchmaking queue
+├── ScoreHeap.h               # Min-heap — top-10 leaderboard
+├── MatchmakingHeap.h         # Priority queue — skill-based matching
+├── LeaderboardAVL.h          # AVL tree — global rankings
+├── ThemeTree.h               # AVL tree — theme inventory
+├── TournamentBracket.h       # Binary tree — elimination brackets
+├── TournamentManager.h       # Tournament orchestration logic
+├── GameStateDeque.h          # Deque — state timeline with branching
+│
+├── images/                   # Textures (enemy sprite, game over graphic, tiles)
+├── sounds/                   # Audio (background music, SFX)
+└── screenshots/              # Screenshots used in this README
+```
+
+---
+
+## Build Options
+
+```bash
+# Specify SFML location manually
 cmake .. -DSFML_DIR=/path/to/SFML/lib/cmake/SFML
 
-# Build in release mode (optimized)
+# Release build (optimized, no debug symbols)
 cmake .. -DCMAKE_BUILD_TYPE=Release
 
-# Build with debug symbols
+# Debug build
 cmake .. -DCMAKE_BUILD_TYPE=Debug
 ```
 
-## 📊 File Formats
+---
 
-### User Database (`users.txt`)
-Each line contains user information separated by `|`:
+## File Formats
+
+**User database** (`users.txt`) — pipe-delimited, one user per line:
 ```
 username|password|email|nickname|playerID|registrationTime|score|totalPoints|wins|losses|eloRating|themeID|friends|requests
 ```
 
-### Game Save Files (`.sav`)
-Binary format containing:
-- Player position and state
-- Board configuration
-- Enemy positions and directions
-- Score and statistics
-- Captured tiles list
+**Game saves** (`.sav`) — binary format storing player position, board state, enemy data, score, and captured tiles.
 
-### Matchmaking Queue (`matchmaking_queue.txt`)
-Active players in matchmaking:
+**Matchmaking queue** (`matchmaking_queue.txt`) — space-separated active queue entries:
 ```
-username|eloRating|queueTime|gameMode
+username eloRating queueTimestamp
 ```
-
-## 🎓 Learning Outcomes
-
-This project demonstrates:
-1. **Data Structure Design**: Practical implementation of fundamental CS concepts
-2. **Algorithm Efficiency**: Time and space complexity optimization
-3. **Object-Oriented Programming**: Class hierarchies and encapsulation
-4. **Game Development**: Real-time graphics, physics, and state management
-5. **Software Architecture**: Modular design and separation of concerns
-6. **File I/O**: Persistent data storage and retrieval
-7. **Memory Management**: Dynamic allocation and proper cleanup
-
-## 🐛 Known Issues
-
-- Audio files need to be present in `sounds/` directory
-- Image assets required in `images/` directory
-- On some systems, fullscreen mode may need adjustment
-- Matchmaking requires at least 2 players in queue
-
-## 🚀 Future Enhancements
-
-- [ ] Online multiplayer with networking
-- [ ] More enemy types and behaviors
-- [ ] Power-up variety (speed boost, shield, etc.)
-- [ ] Custom map editor
-- [ ] Replay system using move history
-- [ ] Achievement system
-- [ ] Global online leaderboard
-- [ ] Mobile port (Android/iOS)
-
-## 📝 Code Highlights
-
-### Efficient User Authentication (O(1) lookup)
-```cpp
-// Hash table implementation in PlayerMap.h
-int hash(string key) {
-    int sum = 0;
-    for (int i = 0; i < key.length(); i++) {
-        sum += (int)key[i];
-    }
-    return sum % TABLE_SIZE;
-}
-```
-
-### Self-Balancing Tree for Leaderboard
-```cpp
-// AVL rotations in LeaderboardAVL.h maintain O(log n) operations
-AVLNode* rightRotate(AVLNode* y) {
-    AVLNode* x = y->left;
-    AVLNode* T2 = x->right;
-    x->right = y;
-    y->left = T2;
-    updateHeight(y);
-    updateHeight(x);
-    return x;
-}
-```
-
-### Priority-Based Matchmaking
-```cpp
-// MatchmakingHeap.h - Players with longer wait times get priority
-float getPriority(time_t currentTime, const MatchCriteria& criteria) const {
-    float waitTime = difftime(currentTime, queueTime);
-    float normalizedWait = waitTime / 60.0f;
-    float skillComponent = skillRating / 10000.0f;
-    return (skillComponent * criteria.skillWeight) - 
-           (normalizedWait * criteria.waitTimeWeight);
-}
-```
-
-## 🤝 Contributing
-
-This is an academic project, but suggestions and feedback are welcome! Feel free to:
-- Report bugs via GitHub Issues
-- Suggest new features
-- Submit pull requests for improvements
-
-## 📄 License
-
-This project is created for educational purposes as part of a Data Structures course.
-
-## 📧 Contact
-
-- **Usman Ibrahim** - 24i-2038
-- **Alishba Inam** - 24i-2036
-- **Institution**: FAST National University
 
 ---
 
-*Built with ❤️ using C++ and SFML*
+## Authors
 
-**⭐ If you found this project helpful, please consider giving it a star!**
+- **Usman Ibrahim** — 24i-2038
+- **Alishba Inam** — 24i-2036
+
+FAST National University of Computer and Emerging Sciences
+
+---
+
+## License
+
+This project was built for academic purposes as part of the Data Structures course (3rd Semester, BS Cyber Security). Feel free to use it as reference or learning material.
+
+If you found this useful, a star would be appreciated.
